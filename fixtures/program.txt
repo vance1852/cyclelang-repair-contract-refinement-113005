@@ -1,5 +1,5 @@
-root F { left = ref H; right = ref H; }
-node H { value=4; back=ref F; }
-observe read left.value, right.value;
-observe identity left, right;
-allow write left.value;
+contract scan(n: 2..8, p: Part) -> Data<n,p>;
+target legacy scan(m: 1..4, p: Part) -> Segment<m,p>;
+adapter legacy accepts paired windows;
+call join(scan(n,part));
+require complete(n) and same(part);

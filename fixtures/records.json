@@ -1,50 +1,74 @@
 {
   "targets": {
-    "treeIndex": {
-      "sideTable": true
+    "legacy": {
+      "maxCount": 4,
+      "paired": true
     },
-    "treeOnly": {
-      "sideTable": false
+    "wide": {
+      "maxCount": 8,
+      "paired": true
     }
   },
-  "alternatives": {
-    "shared": {
-      "left": "H",
-      "right": "H"
+  "requests": [
+    {
+      "id": "w1",
+      "artifact": "a2",
+      "n": 6,
+      "part": "P2"
     },
-    "cloned": {
-      "left": "H1",
-      "right": "H2"
+    {
+      "id": "w2",
+      "artifact": "a2",
+      "n": 3,
+      "part": "Q1"
     }
-  },
+  ],
   "events": [
     {
-      "device": "desk",
-      "kind": "read",
-      "artifact": "p1",
-      "path": "right.value",
-      "value": 4
+      "device": "legacy",
+      "kind": "loaded",
+      "artifact": "a2"
     },
     {
-      "device": "desk",
-      "kind": "write",
-      "artifact": "p1",
-      "path": "left.value",
-      "value": 5
+      "device": "legacy",
+      "kind": "segment",
+      "request": "w1",
+      "part": "P2",
+      "span": [
+        0,
+        4
+      ]
     },
     {
-      "device": "desk",
-      "kind": "read",
-      "artifact": "p1",
-      "path": "right.value",
-      "value": 5
+      "device": "legacy",
+      "kind": "segment",
+      "request": "w1",
+      "part": "P1",
+      "span": [
+        4,
+        6
+      ],
+      "late": true
     },
     {
-      "device": "bench",
-      "kind": "read",
-      "artifact": "p2",
-      "path": "right.value",
-      "value": 4
+      "device": "legacy",
+      "kind": "segment",
+      "request": "w2",
+      "part": "Q1",
+      "span": [
+        0,
+        3
+      ]
+    },
+    {
+      "device": "legacy",
+      "kind": "segment",
+      "request": "w1",
+      "part": "P2",
+      "span": [
+        4,
+        6
+      ]
     }
   ]
 }
