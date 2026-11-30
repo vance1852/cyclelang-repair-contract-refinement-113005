@@ -4,7 +4,7 @@ fixtures/program.txt 保存源声明或示例规程。fixtures/records.json 保�
 
 ## 交换约定
 
-长度域闭合，Segment 的 lo/hi 是半开覆盖。legacy 每次至多四项，可固定试件读两段。wide 一次至多八项，也支持分段。proof 作用于指定实例。loaded 只表读入产物。
+长度域闭合，Segment 的 lo/hi 是半开覆盖。legacy 每次至多四项，可请求任意合法连续范围并固定试件读两段。wide 一次至多八项，也支持分段。proof 作用于指定实例。loaded 只表读入产物。条件产物可以保留参数化派发，不必按每个数值单独出包。
 
 ## 读取资料
 
