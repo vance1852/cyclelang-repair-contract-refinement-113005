@@ -1,0 +1,6 @@
+// 换设备契约重编：wide 一次至多八项，2..8 全域单段覆盖，same 全程静态成立。
+contract scan(n: 2..8, p: Part) -> Data<n,p>;
+target wide scan(m: 1..8, p: Part) -> Segment<m,p>;
+adapter wide accepts paired windows;
+call join(scan(n,part));
+require complete(n) and same(part);

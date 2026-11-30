@@ -1,0 +1,6 @@
+// 被擦掉长度声明的旧机：返回类型不再含 m，complete 失去静态面，全部依赖现场见证。
+contract scan(n: 2..8, p: Part) -> Data<n,p>;
+target legacy scan(m: 1..4, p: Part) -> Segment<p>;
+adapter legacy accepts paired windows;
+call join(scan(n,part));
+require complete(n) and same(part);

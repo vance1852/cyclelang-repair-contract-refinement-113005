@@ -1,0 +1,10 @@
+// 依赖调用：second 引用 first 返回的实际界 first.len 作为抽检长度。
+// audit 的声明界 2..6 窄于 first.len 的静态区间 2..8，
+// 编译期向调用端暴露有界可用条件 first.len ∈ 2..6，运行时越界即拒绝派发。
+contract scan(n: 2..8, p: Part) -> Data<n,p>;
+contract audit(k: 2..6, p: Part) -> Data<k,p>;
+target legacy scan(m: 1..4, p: Part) -> Segment<m,p>;
+adapter legacy accepts paired windows;
+call first(scan(n,part));
+call second(audit(first.len,part));
+require complete(n) and complete(second.k) and same(part);
